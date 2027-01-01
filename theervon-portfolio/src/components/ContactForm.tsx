@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BUDGETS, PROJECT_TYPES, waLink } from "@/lib/data";
+import { PROJECT_TYPES, waLink } from "@/lib/data";
 import { contactSchema } from "@/lib/validation";
 
 export default function ContactForm({
@@ -46,9 +46,9 @@ export default function ContactForm({
 
   if (state === "done")
     return (
-      <div role="status" className="glass-panel p-10 text-center">
-        <h2 className="text-2xl font-bold text-white">Enquiry received</h2>
-        <p className="mt-3 text-frost/70">
+      <div role="status" className="mt-6 rounded-2xl bg-mist p-10 text-center">
+        <h2 className="h3">Enquiry received</h2>
+        <p className="mt-2 text-ink/70">
           Thank you. We will review your details and get back to you.
         </p>
       </div>
@@ -56,7 +56,7 @@ export default function ContactForm({
 
   const E = ({ k }: { k: string }) =>
     errs[k] ? (
-      <p role="alert" className="mt-1 text-xs text-red-300">
+      <p role="alert" className="mt-1.5 text-sm font-normal text-red-700">
         {errs[k]}
       </p>
     ) : null;
@@ -65,7 +65,7 @@ export default function ContactForm({
     <form
       onSubmit={onSubmit}
       noValidate
-      className="glass-panel grid gap-5 p-6 sm:grid-cols-2 sm:p-8"
+      className="mt-8 grid gap-x-5 gap-y-6 sm:grid-cols-2"
     >
       <div className="hidden" aria-hidden="true">
         <label>
@@ -73,56 +73,34 @@ export default function ContactForm({
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <label className="text-sm text-frost/85">
-        Name
+      <label className="text-[0.9375rem] font-medium">
+        Your name
         <input
           name="name"
           autoComplete="name"
-          className="field mt-1.5"
-          placeholder="Your name"
+          className="field h-[50px]"
         />
         <E k="name" />
       </label>
-      <label className="text-sm text-frost/85">
-        Email
+      <label className="text-[0.9375rem] font-medium">
+        Your email
         <input
           name="email"
           type="email"
           autoComplete="email"
-          className="field mt-1.5"
-          placeholder="you@company.com"
+          className="field h-[50px]"
         />
         <E k="email" />
       </label>
-      <label className="text-sm text-frost/85">
-        Phone or WhatsApp (optional)
-        <input
-          name="phone"
-          type="tel"
-          autoComplete="tel"
-          className="field mt-1.5"
-          placeholder="+91 98765 43210"
-        />
-        <E k="phone" />
-      </label>
-      <label className="text-sm text-frost/85">
-        Company (optional)
-        <input
-          name="company"
-          autoComplete="organization"
-          className="field mt-1.5"
-          placeholder="Company name"
-        />
-      </label>
-      <label className="text-sm text-frost/85">
-        Project type
+      <label className="text-[0.9375rem] font-medium sm:col-span-2">
+        What do you need?
         <select
           name="projectType"
           defaultValue={defaultType}
-          className="field mt-1.5"
+          className="field h-[50px]"
         >
           <option value="" disabled>
-            Select one
+            Choose a service
           </option>
           {PROJECT_TYPES.map((t) => (
             <option key={t}>{t}</option>
@@ -130,30 +108,18 @@ export default function ContactForm({
         </select>
         <E k="projectType" />
       </label>
-      <label className="text-sm text-frost/85">
-        Budget range (optional)
-        <select name="budget" defaultValue="" className="field mt-1.5">
-          <option value="" disabled>
-            Select one
-          </option>
-          {BUDGETS.map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
-        <E k="budget" />
-      </label>
-      <label className="text-sm text-frost/85 sm:col-span-2">
-        Project description
+      <label className="text-[0.9375rem] font-medium sm:col-span-2">
+        About your project
         <textarea
           name="message"
-          rows={6}
-          className="field mt-1.5"
-          placeholder="What do you want to build, who is it for, and when do you need it?"
+          rows={5}
+          className="field min-h-[150px] resize-y"
+          placeholder="What are you building, who is it for, and when do you need it?"
         />
         <E k="message" />
       </label>
       {state === "fail" && (
-        <p role="alert" className="text-sm text-red-300 sm:col-span-2">
+        <p role="alert" className="text-[0.9375rem] text-red-700 sm:col-span-2">
           {msg}. Please try again.
         </p>
       )}
@@ -162,9 +128,9 @@ export default function ContactForm({
           disabled={state === "sending"}
           className="btn btn-primary disabled:opacity-60"
         >
-          {state === "sending" ? "Sending…" : "Send enquiry"}
+          {state === "sending" ? "Sending…" : "Send message"}
         </button>
-        {process.env.NEXT_PUBLIC_WHATSAPP && <a href={waLink()} className="btn btn-ghost">Chat on WhatsApp</a>}
+        {process.env.NEXT_PUBLIC_WHATSAPP && <a href={waLink()} className="btn btn-outline">Chat on WhatsApp</a>}
       </div>
     </form>
   );

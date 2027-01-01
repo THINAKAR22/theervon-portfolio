@@ -25,6 +25,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  icons: {
+    icon: "/images/logo.jpg",
+    apple: "/images/logo.jpg",
+  },
   title: {
     default: "THEERVON | Software Development & Digital Solutions",
     template: "%s | Theervon",

@@ -1,43 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import ProjectCard from "./ProjectCard";
+import ProjectCard from "@/components/ProjectCard";
 import { PROJECTS } from "@/lib/data";
 
-export default function ProjectGrid({
-  projects,
-}: {
-  projects: (typeof PROJECTS)[number][];
-}) {
-  const cats = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
-  const [cat, setCat] = useState("All");
-  const list =
-    cat === "All" ? projects : projects.filter((p) => p.category === cat);
+const ALL = "All projects";
+
+export default function ProjectGrid({ projects }: { projects: (typeof PROJECTS)[number][] }) {
+  const categories = [ALL, ...Array.from(new Set(projects.map((p) => p.category)))];
+  const [active, setActive] = useState(ALL);
+  const shown = active === ALL ? projects : projects.filter((p) => p.category === active);
 
   return (
     <>
-      <div
-        className="mb-8 flex flex-wrap gap-2"
-        role="group"
-        aria-label="Filter projects"
-      >
-        {cats.map((c) => (
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+        {categories.map((c) => (
           <button
             key={c}
-            onClick={() => setCat(c)}
-            aria-pressed={cat === c}
-            className={`min-h-[42px] rounded-full border px-5 text-sm font-medium transition ${
-              cat === c
-                ? "border-cobalt bg-cobalt text-white shadow-cobalt"
-                : "border-white/15 bg-white/[0.03] text-frost/70 hover:border-ice/50 hover:text-white"
+            onClick={() => setActive(c)}
+            aria-pressed={active === c}
+            className={`min-h-[44px] rounded-full border px-5 text-[0.9375rem] font-medium transition-colors ${
+              active === c
+                ? "border-ink bg-ink text-white"
+                : "border-ink/20 text-ink/80 hover:border-ink hover:text-ink"
             }`}
           >
             {c}
           </button>
         ))}
       </div>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {list.map((p) => (
+      <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {shown.map((p) => (
           <ProjectCard key={p.slug} p={p} />
         ))}
       </div>

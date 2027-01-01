@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import MascotImage from "@/components/MascotImage";
 import ContactForm from "@/components/ContactForm";
 import PageHeader from "@/components/PageHeader";
 import { SITE, waLink } from "@/lib/data";
@@ -11,50 +10,51 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default function Contact({
-  searchParams,
-}: {
-  searchParams: { type?: string };
-}) {
+export default function Contact({ searchParams }: { searchParams: { type?: string } }) {
+  const details = [
+    ["Email", SITE.email, `mailto:${SITE.email}`],
+    ["Phone", SITE.phone, `tel:${SITE.phone.replace(/\s/g, "")}`],
+    ...(SITE.whatsapp ? [["WhatsApp", "Chat with us", waLink()]] : []),
+    ["Hours", SITE.hours],
+    ["Location", SITE.location],
+  ];
+
   return (
-    <>
+    <div className="bg-white">
       <PageHeader
-        title="Start a project"
-        lead="Share a few details about what you want to build."
-        meta={["Tamil Nadu, India", "Clear scoped quote", "Email or WhatsApp"]}
-        compact
-      />
+        tone="blue"
+        title="Let's build something great together"
+        lead="Have a project idea, a question, or just want to say hello? We'd love to hear from you."
+        art={{
+          src: "/images/cta-otter.jpg",
+          alt: "Theervon's otter mascot giving a thumbs up",
+        }}
+      >
+        <a href="#message" className="btn btn-white">Tell us about your project</a>
+      </PageHeader>
 
-      <div className="wrap section">
-        <div className="grid gap-10 lg:grid-cols-[1.55fr_1fr]">
+      <section className="wrap section grid gap-14 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+        <div id="message" className="scroll-mt-28 lg:order-2">
+          <h2 className="h2">Send us a message</h2>
+          <p className="lead mt-3 text-ink/70">
+            We&apos;ll reply with questions or a clear proposal.
+          </p>
           <ContactForm defaultType={searchParams.type ?? ""} />
-
-          <aside className="space-y-5 text-sm text-frost/75">
-            <div className="glass-panel overflow-hidden p-4">
-              <MascotImage sizes="(min-width: 1024px) 40vw, 100vw" />
-              <p className="mt-2 text-center text-xs text-frost/60">
-                Stay curious. Good products start with a clear conversation.
-              </p>
-            </div>
-
-            {(SITE.email || SITE.whatsapp) && (
-              <div className="glass-panel space-y-2 p-6">
-                {SITE.whatsapp && <p><a className="text-ice underline" href={waLink()}>Message on WhatsApp</a></p>}
-                {SITE.email && <p><a className="text-ice underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}
-              </div>
-            )}
-
-            <div className="glass-panel p-6">
-              <h2 className="text-lg font-semibold text-white">What happens next</h2>
-              <ol className="mt-3 space-y-2.5 text-frost/70">
-                <li>1. We review your brief and note any open questions.</li>
-                <li>2. We align on goals, features, and preferred timeline.</li>
-                <li>3. You receive a clear proposal with scope and cost.</li>
-              </ol>
-            </div>
-          </aside>
         </div>
-      </div>
-    </>
+        <aside>
+          <h2 className="h3">Contact details</h2>
+          <dl className="mt-6 border-b border-line">
+            {details.map(([label, value, href]) => (
+              <div key={label} className="border-t border-line py-4">
+                <dt className="text-sm text-ink/70">{label}</dt>
+                <dd className="mt-0.5 break-words font-medium">
+                  {href ? <a href={href} className="transition-colors hover:text-cobalt">{value}</a> : value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      </section>
+    </div>
   );
 }

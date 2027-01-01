@@ -1,41 +1,56 @@
+import Image from "next/image";
+
+/** The shared page hero. Every page uses it, so headings always share one left edge and scale. */
 export default function PageHeader({
   title,
   lead,
-  meta,
-  compact = false,
+  art,
+  artWidth = 860,
+  artPosition = "right center",
+  tone = "navy",
+  size = "page",
+  children,
 }: {
-  title: string;
+  title: React.ReactNode;
   lead: string;
-  meta?: string[];
-  compact?: boolean;
+  art?: { src: string; alt: string };
+  artWidth?: number;
+  artPosition?: string;
+  tone?: "navy" | "blue";
+  size?: "home" | "page";
+  children?: React.ReactNode;
 }) {
+  const height = !art ? "" : size === "home" ? "lg:min-h-[660px]" : "lg:min-h-[480px]";
   return (
-    <section className="relative overflow-hidden border-b border-white/10">
-      <div className="studio-grid absolute inset-0" aria-hidden="true" />
+    <section
+      className={`on-dark relative isolate overflow-hidden text-white ${
+        tone === "blue" ? "bg-[#1A66E6]" : "bg-obsidian"
+      }`}
+    >
       <div
-        className={`wrap relative grid items-center gap-8 ${
-          compact ? "py-14 sm:py-16" : "py-16 sm:py-24"
+        className={`wrap relative z-10 flex flex-col justify-center pt-14 sm:pt-20 lg:py-20 ${height} ${
+          art ? "pb-4" : "pb-14 sm:pb-20"
         }`}
       >
-        <div className="hero-in">
-          <h1 className="text-4xl font-bold leading-[1.04] text-white sm:text-6xl">
-            {title}
-          </h1>
-          <p className="lead mt-5">{lead}</p>
-          {meta && meta.length > 0 && (
-            <div className="mt-7 flex flex-wrap gap-2.5">
-              {meta.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-frost/75 backdrop-blur-sm"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          )}
+        <div className={`hero-in ${art ? "lg:max-w-[25rem] xl:max-w-[33rem]" : "max-w-[46rem]"}`}>
+          <h1 className="h1">{title}</h1>
+          <p className={`lead mt-6 ${tone === "blue" ? "text-white" : "text-frost/80"}`}>{lead}</p>
+          {children && <div className="mt-9 flex flex-col gap-3 sm:flex-row">{children}</div>}
         </div>
       </div>
+      {art && (
+        <div className="hero-art" style={{ "--art-w": `${artWidth}px` } as React.CSSProperties}>
+          <Image
+            src={art.src}
+            alt={art.alt}
+            fill
+            priority
+            sizes={`(min-width: 1024px) ${artWidth}px, 120vw`}
+            className="object-cover"
+            style={{ objectPosition: artPosition }}
+          />
+        </div>
+      )}
     </section>
   );
 }

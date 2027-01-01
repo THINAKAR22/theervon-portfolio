@@ -10,40 +10,39 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <>
+    <div className="bg-white">
       <PageHeader
         title="Privacy policy"
         lead="Plain-language details on how Theervon handles information submitted through this website."
-        compact
       />
-      <div className="wrap section max-w-3xl space-y-5 text-frost/75">
-        <div className="glass-panel p-7">
-          <h2 className="text-xl font-semibold text-white">What we collect</h2>
-          <p className="mt-3 leading-relaxed">
+      <div className="wrap section space-y-12 text-ink/80 [&>div]:max-w-[42rem]">
+        <div>
+          <h2 className="h3 text-ink">What we collect</h2>
+          <p className="mt-2 leading-relaxed">
             When you submit the enquiry form we collect the details you enter (name,
             email, optional phone and company, project type, budget and description)
             only to reply to your enquiry and prepare a proposal.
           </p>
         </div>
-        <div className="glass-panel p-7">
-          <h2 className="text-xl font-semibold text-white">How it is used</h2>
-          <p className="mt-3 leading-relaxed">
+        <div>
+          <h2 className="h3 text-ink">How it is used</h2>
+          <p className="mt-2 leading-relaxed">
             Your information is sent by email to Theervon, is not sold or shared with
             third parties for marketing, and is deleted on request. If analytics is
             enabled, anonymous usage data is collected to improve the site.
           </p>
         </div>
-        <div className="glass-panel p-7">
-          <h2 className="text-xl font-semibold text-white">Your data requests</h2>
-          <p className="mt-3 leading-relaxed">
+        <div>
+          <h2 className="h3 text-ink">Your data requests</h2>
+          <p className="mt-2 leading-relaxed">
             To ask about or delete your data, email{" "}
-            <a className="text-ice underline" href={`mailto:${SITE.email}`}>
+            <a className="text-link" href={`mailto:${SITE.email}`}>
               {SITE.email}
             </a>
             .
           </p>
         </div>
       </div>
-    </>
+    </div>
   );
 }

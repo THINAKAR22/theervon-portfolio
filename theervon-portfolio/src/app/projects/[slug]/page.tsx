@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CtaBand from "@/components/CtaBand";
+import PageHeader from "@/components/PageHeader";
+import ProjectArt from "@/components/ProjectArt";
 import { visibleProjects } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -34,116 +36,65 @@ export default function ProjectPage({
   const next = all[(idx + 1) % all.length];
 
   return (
-    <article className="wrap section">
-      <Link href="/projects" className="text-sm text-ice hover:underline">
-        Back to projects
-      </Link>
+    <article className="bg-white">
+      <PageHeader title={p.name} lead={p.summary}>
+        {p.live && (
+          <a href={p.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            View live site
+          </a>
+        )}
+        {p.repo && (
+          <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            Source on GitHub
+          </a>
+        )}
+        <Link href="/projects" className="btn btn-ghost">All projects</Link>
+      </PageHeader>
 
-      <div className="mt-6 grid items-end gap-8 lg:grid-cols-[1.5fr_0.8fr]">
+      <div className="wrap section grid gap-12 lg:grid-cols-[1.9fr_1fr] lg:gap-16">
         <div>
-          <p className="text-sm text-ice">{p.category}</p>
-          <h1 className="mt-2 text-4xl font-bold text-white sm:text-6xl">
-            {p.name}
-          </h1>
-          <p className="lead mt-5">{p.summary}</p>
+          <div className="overflow-hidden rounded-[20px] ring-1 ring-ink/10">
+            <ProjectArt p={p} priority sizes="(min-width: 1024px) 720px, 100vw" />
+          </div>
+          <div className="mt-12 grid gap-10 sm:grid-cols-2">
+            <section>
+              <h2 className="text-2xl font-semibold tracking-tight">The problem</h2>
+              <p className="mt-3 leading-relaxed text-ink/80">{p.problem}</p>
+            </section>
+            <section>
+              <h2 className="text-2xl font-semibold tracking-tight">The solution</h2>
+              <p className="mt-3 leading-relaxed text-ink/80">{p.solution}</p>
+            </section>
+          </div>
         </div>
 
-        <dl className="glass-panel grid gap-4 p-6 text-sm">
-          <div>
-            <dt className="text-frost/50">Category</dt>
-            <dd className="mt-1 font-medium text-white">{p.category}</dd>
-          </div>
-          <div>
-            <dt className="text-frost/50">Stack</dt>
-            <dd className="mt-2 flex flex-wrap gap-2">
-              {p.tech.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-frost/85"
-                >
-                  {t}
-                </span>
+        <dl className="self-start border-b border-line lg:sticky lg:top-28">
+          {(
+            [
+              ["Type", [p.category]],
+              ["Main features", p.features],
+              ["Built with", p.tech],
+            ] as const
+          ).map(([label, items]) => (
+            <div key={label} className="border-t border-line py-5">
+              <dt className="text-sm text-ink/70">{label}</dt>
+              {items.map((x) => (
+                <dd key={x} className="mt-1.5 font-medium">{x}</dd>
               ))}
-            </dd>
-          </div>
+            </div>
+          ))}
+          {next && next.slug !== p.slug && (
+            <div className="border-t border-line py-5">
+              <dt className="text-sm text-ink/70">Next project</dt>
+              <dd className="mt-1.5">
+                <Link href={`/projects/${next.slug}`} className="text-link">{next.name}</Link>
+              </dd>
+            </div>
+          )}
         </dl>
       </div>
 
-      <div className="relative mt-10 aspect-[16/8.5] overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-cobalt/35 via-surface to-obsidian">
-        {p.image ? (
-          <Image
-            src={p.image}
-            alt={`${p.name} screenshot`}
-            fill
-            priority
-            sizes="(min-width:1024px) 1100px, 100vw"
-            className="object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-8 text-center">
-            <span className="font-display text-3xl font-bold text-white sm:text-5xl">
-              {p.name}
-            </span>
-            <span className="text-sm text-frost/60">{p.category}</span>
-          </div>
-        )}
-      </div>
-
-      <div className="mt-12 grid gap-6 md:grid-cols-2">
-        <section className="glass-panel p-7">
-          <h2 className="text-2xl font-semibold text-white">The problem</h2>
-          <p className="mt-3 leading-relaxed text-frost/70">{p.problem}</p>
-        </section>
-        <section className="glass-panel p-7">
-          <h2 className="text-2xl font-semibold text-white">The solution</h2>
-          <p className="mt-3 leading-relaxed text-frost/70">{p.solution}</p>
-        </section>
-        <section className="glass-panel p-7">
-          <h2 className="text-2xl font-semibold text-white">Main features</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-frost/70">
-            {p.features.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
-        <div className="flex flex-col gap-3 sm:flex-row">
-          {p.live && (
-            <a
-              href={p.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              Live demo
-            </a>
-          )}
-          {p.repo && (
-            <a
-              href={p.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ghost"
-            >
-              Source on GitHub
-            </a>
-          )}
-          <Link href="/contact" className="btn btn-primary">
-            Start a similar project
-          </Link>
-        </div>
-
-        {next && next.slug !== p.slug && (
-          <Link
-            href={`/projects/${next.slug}`}
-            className="text-sm text-ice hover:underline"
-          >
-            Next project: {next.name}
-          </Link>
-        )}
-      </div>
+      <CtaBand title="Need something similar?" />
     </article>
   );
 }

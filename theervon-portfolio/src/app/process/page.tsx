@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import CtaBand from "@/components/CtaBand";
 import PageHeader from "@/components/PageHeader";
 import { PROCESS } from "@/lib/data";
 
@@ -21,43 +21,39 @@ const DELIVERABLES = [
 
 export default function Process() {
   return (
-    <>
+    <div className="bg-white">
       <PageHeader
         title="Our process"
-        lead="Six clear steps from your first message to a live, handed-over product — so you always know what comes next."
-        meta={["Transparent milestones", "Direct communication", "Clean handover"]}
+        lead="Six clear steps from your first message to a live, handed-over product, so you always know what comes next."
       />
 
-      <div className="wrap section max-w-4xl">
-        <ol className="relative space-y-5 before:absolute before:bottom-6 before:left-7 before:top-6 before:w-px before:bg-gradient-to-b before:from-cobalt/70 before:via-ice/35 before:to-amber/60 sm:before:left-9">
+      <section className="wrap section" aria-label="Steps">
+        <ol className="border-b border-line">
           {PROCESS.map(([t, d], i) => (
-            <li key={t} className="relative flex gap-5 sm:gap-7">
-              <span className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-ice/35 bg-surface font-display text-2xl font-bold text-ice shadow-cobalt sm:h-[4.5rem] sm:w-[4.5rem]">
+            <li
+              key={t}
+              className="grid grid-cols-[3rem_1fr] gap-x-4 border-t border-line py-8 sm:grid-cols-[5rem_1fr] lg:grid-cols-[6rem_1.5fr_1fr] lg:gap-x-10 lg:py-10"
+            >
+              <span aria-hidden="true" className="font-display text-4xl font-bold leading-none text-cobalt sm:text-5xl">
                 {i + 1}
               </span>
-              <div className="glass-panel flex-1 p-6 sm:p-7">
-                <h2 className="text-xl font-semibold text-white">{t}</h2>
-                <p className="mt-2 text-frost/70">{d}</p>
-                <p className="mt-4 inline-block rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-frost/75">
-                  Output: {DELIVERABLES[i]}
-                </p>
+              <div>
+                <h2 className="text-2xl font-semibold tracking-tight">{t}</h2>
+                <p className="mt-2 max-w-[34rem] leading-relaxed text-ink/70">{d}</p>
+              </div>
+              <div className="col-start-2 mt-5 lg:col-start-3 lg:mt-0">
+                <p className="text-sm text-ink/70">You receive</p>
+                <p className="mt-1 font-medium">{DELIVERABLES[i]}</p>
               </div>
             </li>
           ))}
         </ol>
+      </section>
 
-        <div className="glass-panel mt-14 flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="text-2xl font-bold text-white">Ready to start step one?</h2>
-            <p className="mt-1.5 text-sm text-frost/68">
-              Tell us about your project and get a response within one working day.
-            </p>
-          </div>
-          <Link href="/contact" className="btn btn-primary shrink-0">
-            Start a project
-          </Link>
-        </div>
-      </div>
-    </>
+      <CtaBand
+        title="Ready to start step one?"
+        text="Tell us about your project and get a response within one working day."
+      />
+    </div>
   );
 }

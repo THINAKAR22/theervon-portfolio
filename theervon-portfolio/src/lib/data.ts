@@ -3,7 +3,10 @@ export const SITE = {
   founder: "Thinakar K.",
   tagline: "Ideas into Digital Reality.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://theervon.vercel.app",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "theervon@gmail.com",
+  phone: "+91 96768 43210",
+  location: "Chennai, Tamil Nadu, India",
+  hours: "Monday to Saturday, 9 AM to 6 PM",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
 };
 export const waLink = (msg = "Hi Theervon, I'd like to discuss a project.") =>
